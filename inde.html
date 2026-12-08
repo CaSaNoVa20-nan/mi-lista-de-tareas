@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de tareas</title>
+  <link rel="stylesheet" href="styles.css">
+  
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="header-title">
+        <h1><i class="ph-fill ph-check-square-offset"></i>Flujo de tareas</h1>
+        <p id="current-date"></p>
+      </div>
+      <div class="progress-card">
+        <div class="progress-info">
+          <span>Progreso</span>
+          <span id="progress-text">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+        <small id="task-counter">0 de 0 completadas</small>
+      </div>
+    </header>
+
+    <section class="task-form-section">
+      <form id="task-form">
+        <div class="input-group main-input">
+          <input type="text" id="task-title" placeholder="Escribe una tarea nueva..." required autocomplete="off">
+        </div>
+
+        <div class="form-controls">
+          <div class="input-group">
+            <label for="task-category"><i class="ph ph-tag"></i> Categoría</label>
+            <select id="task-category">
+              <option value="Trabajo">Trabajo</option>
+              <option value="Estudio">Estudio</option>
+              <option value="Personal">Personal</option>
+              <option value="Proyecto">Proyecto</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="task-priority"><i class="ph ph-flag"></i> Prioridad</label>
+            <select id="task-priority">
+              <option value="alta">Alta</option>
+              <option value="media" selected>Media</option>
+              <option value="baja">Baja</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="task-date"><i class="ph ph-calendar"></i> Fecha límite</label>
+            <input type="date" id="task-date">
+          </div>
+
+          <button type="submit" class="btn-add">
+            <i class="ph-bold ph-plus"></i> Agregar
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="filters-section">
+      <div class="search-box">
+        <i class="ph ph-magnifying-glass"></i>
+        <input type="text" id="search-input" placeholder="Buscar tarea...">
+      </div>
+
+      <div class="filter-buttons">
+        <button type="button" class="filter-btn active" data-filter="all">Todas</button>
+        <button type="button" class="filter-btn" data-filter="pending">Pendientes</button>
+        <button type="button" class="filter-btn" data-filter="completed">Completadas</button>
+      </div>
+
+      <button type="button" id="clear-completed" class="btn-clear">
+        <i class="ph ph-trash"></i> Limpiar hechas
+      </button>
+    </section>
+
+    <main class="tasks-wrapper">
+      <ul id="task-list" class="task-list"></ul>
+      <div id="empty-state" class="empty-state hidden">
+        <i class="ph ph-clipboard-text"></i>
+        <h3>Sin tareas aquí</h3>
+        <p>Agrega una tarea o cambia el filtro actual.</p>
+      </div>
+    </main>
+  </div>
+
+  <div id="edit-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="ph ph-pencil-simple"></i> Editar tarea</h2>
+        <button type="button" id="close-modal" class="btn-icon" aria-label="Cerrar"><i class="ph ph-x"></i></button>
+      </div>
+      <form id="edit-form">
+        <input type="hidden" id="edit-id">
+        <div class="modal-body">
+          <div class="input-group">
+            <label for="edit-title">Título</label>
+            <input type="text" id="edit-title" required>
+          </div>
+          <div class="modal-row">
+            <div class="input-group">
+              <label for="edit-category">Categoría</label>
+              <select id="edit-category">
+                <option value="Trabajo">Trabajo</option>
+                <option value="Estudio">Estudio</option>
+                <option value="Personal">Personal</option>
+                <option value="Proyecto">Proyecto</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="edit-priority">Prioridad</label>
+              <select id="edit-priority">
+                <option value="alta">Alta</option>
+                <option value="media">Media</option>
+                <option value="baja">Baja</option>
+              </select>
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="edit-date">Fecha límite</label>
+            <input type="date" id="edit-date">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="cancel-edit" class="btn-secondary">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+<script src="java.js"></script>
+  
+</body>
+</html>
